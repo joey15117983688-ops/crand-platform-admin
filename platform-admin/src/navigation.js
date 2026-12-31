@@ -1,0 +1,58 @@
+import {
+  House,
+  Finished,
+  User,
+  Monitor,
+  FirstAidKit,
+  Aim,
+  Tickets,
+  VideoCamera,
+  DataAnalysis,
+  Trophy,
+  Picture,
+  Wallet,
+  Calendar,
+} from '@element-plus/icons-vue'
+export const menus = [
+  ['home', '平台总览', House, { '0-0': '工作台' }],
+  ['feedback', '纠错与复核', Finished, { '14-0': '用户反馈', '14-1': '纠错项配置' }],
+  ['clubs', '球房与用户', User, { '1-0': '球房管理', '1-2': '用户管理' }],
+  ['devices', '设备管理', Monitor, { '2-0': '设备管理' }],
+  [
+    'operations',
+    '巡检与运维',
+    FirstAidKit,
+    {
+      '15-0': '设备巡检',
+      '15-1': '异常告警',
+      '10-0': '服务监控',
+      '10-1': '检测报表',
+      '10-2': '通知设置',
+      '10-3': '日志诊断',
+    },
+  ],
+  ['rules', '斯诺克规则', Aim, { '3-0': '规则配置' }],
+  ['matches', '对局数据', Tickets, { '4-0': '场局与击球事件', '4-4': '更正与复核记录' }],
+  ['videos', '录像服务', VideoCamera, { '5-0': '录像服务' }],
+  [
+    'players',
+    '球员数据',
+    DataAnalysis,
+    { '6-0': '个人档案汇总', '6-1': '战绩与交手统计', '6-3': '年度报告生成' },
+  ],
+  ['content', '内容与运营', Trophy, { '7-2': '系统公告' }],
+  ['ads', '电视广告', Picture, { '8-0': '广告管理', '8-1': '电视端同步状态' }],
+  [
+    'trade',
+    '权益与交易',
+    Wallet,
+    { '11-0': '套餐商品', '11-3': '订单与支付', '11-4': '退款处理', '11-5': '球房分润与对账' },
+  ],
+  [
+    'social',
+    '球友约球',
+    Calendar,
+    { '12-0': '球房展示与查找', '12-1': '约球信息', '12-2': '约球反馈处理' },
+  ],
+]
+export const routeMenu = (path) => menus.find((m) => Object.hasOwn(m[3], path)) || menus[0]

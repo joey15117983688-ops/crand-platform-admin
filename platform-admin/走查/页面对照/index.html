@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>平台管理后台 · 页面走查</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f4f6fa;
+        color: #142746;
+        font:
+          14px/1.5 system-ui,
+          'PingFang SC',
+          sans-serif;
+        margin: 0;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 17px 3%;
+        background: #11223b;
+        color: white;
+        justify-content: space-between;
+      }
+      header b {
+        font-size: 18px;
+      }
+      header span {
+        color: #c9d8ee;
+        font-size: 13px;
+      }
+      nav {
+        padding: 16px 3%;
+        border-bottom: 1px solid #dee6f1;
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      select,
+      button {
+        padding: 8px 13px;
+        font: inherit;
+        cursor: pointer;
+        border-radius: 7px;
+        border: 1px solid #cdd9ec;
+        background: white;
+        color: inherit;
+      }
+      select {
+        width: min(365px, 90vw);
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        background: #eaf1ff;
+        color: #1657ca;
+        border-color: #bdd4ff;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      nav .row {
+        margin-left: auto;
+        gap: 6px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 0 2% 28px;
+      }
+      main.single {
+        grid-template-columns: minmax(0, 1440px);
+        justify-content: center;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0 10px;
+        font-size: 16px;
+      }
+      figcaption:before {
+        content: '';
+        width: 4px;
+        height: 16px;
+        background: #8598b9;
+        border-radius: 2px;
+      }
+      figure + figure figcaption:before {
+        background: #2466ed;
+      }
+      a {
+        cursor: zoom-in;
+      }
+      img {
+        display: block;
+        width: 100%;
+        background: white;
+        border-radius: 9px;
+        border: 1px solid #dbe4f0;
+      }
+      #count {
+        color: #567096;
+        font-variant-numeric: tabular-nums;
+      }
+      footer {
+        color: #5a6e8d;
+        text-align: center;
+        margin: 0 16px 25px;
+      }
+      @media (max-width: 880px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          position: static;
+        }
+        nav .row {
+          margin-left: 0;
+        }
+        select {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>创宏 S8　平台后台走查</b>
+      <span>原型与 Vue 实现　·　1440 × 960 视口　·　独立演示数据</span>
+    </header>
+    <nav aria-label="选择页面">
+      <select aria-label="页面"></select>
+      <button id="prev">上一页</button>
+      <span id="count"></span>
+      <button id="next">下一页</button>
+      <div class="row">
+        <button aria-pressed="true">并排对照</button>
+        <button aria-pressed="false">只看原型</button>
+        <button aria-pressed="false">只看 Vue</button>
+      </div>
+    </nav>
+    <main>
+      <figure>
+        <figcaption>原型</figcaption>
+        <a target="_blank" rel="noopener"><img alt="原型页面" /></a>
+      </figure>
+      <figure>
+        <figcaption>Vue · Element Plus</figcaption>
+        <a target="_blank" rel="noopener"><img alt="Vue 页面" /></a>
+      </figure>
+    </main>
+    <footer>
+      点击截图可查看原图。两套演示数据独立初始化，日期和示例记录可能不同。操作结果见上级目录中的《走查报告》。
+    </footer>
+    <script>
+      const pages = [["0-0","平台总览 · 工作台"],["14-0","纠错与复核 · 用户反馈"],["14-1","纠错与复核 · 纠错项配置"],["1-0","球房与用户 · 球房管理"],["1-0/C1001","球房与用户 · 球房详情"],["1-2","球房与用户 · 用户管理"],["2-0","设备管理 · 设备管理"],["15-0","巡检与运维 · 设备巡检"],["15-1","巡检与运维 · 异常告警"],["10-0","巡检与运维 · 服务监控"],["10-1","巡检与运维 · 检测报表"],["10-2","巡检与运维 · 通知设置"],["10-3","巡检与运维 · 日志诊断"],["3-0","斯诺克规则 · 规则配置"],["4-0","对局数据 · 场局与击球事件"],["4-4","对局数据 · 更正与复核记录"],["5-0","录像服务 · 录像服务"],["6-0","球员数据 · 个人档案汇总"],["6-1","球员数据 · 战绩与交手统计"],["6-3","球员数据 · 年度报告生成"],["7-2","内容与运营 · 系统公告"],["8-0","电视广告 · 广告管理"],["8-1","电视广告 · 电视端同步状态"],["11-0","权益与交易 · 套餐商品"],["11-3","权益与交易 · 订单与支付"],["11-4","权益与交易 · 退款处理"],["11-5","权益与交易 · 球房分润与对账"],["12-0","球友约球 · 球房展示与查找"],["12-1","球友约球 · 约球信息"],["12-2","球友约球 · 约球反馈处理"]]
+      const picker = document.querySelector('select'),
+        prev = document.getElementById('prev'),
+        next = document.getElementById('next')
+      pages.forEach(([key, name], i) =>
+        picker.add(new Option(String(i + 1).padStart(2, '0') + '　' + name, key)),
+      )
+      function show() {
+        const i = Math.max(
+          0,
+          pages.findIndex(([key]) => key === location.hash.slice(1)),
+        )
+        const [key, title] = pages[i]
+        picker.selectedIndex = i
+        document.title = title + ' · 页面走查'
+        document.getElementById('count').textContent = i + 1 + ' / ' + pages.length
+        prev.disabled = !i
+        next.disabled = i === pages.length - 1
+        document.querySelectorAll('figure').forEach((f, j) => {
+          const url = (j ? 'vue' : 'prototype') + '-' + key.replace('/', '-') + '.png'
+          f.querySelector('img').src = url
+          f.querySelector('a').href = url
+        })
+        window.scrollTo(0, 0)
+      }
+      function turn(n) {
+        if (pages[n]) location.hash = pages[n][0]
+      }
+      prev.onclick = () => turn(picker.selectedIndex - 1)
+      next.onclick = () => turn(picker.selectedIndex + 1)
+      picker.onchange = () => turn(picker.selectedIndex)
+      document.querySelectorAll('nav .row button').forEach(
+        (button, i, buttons) =>
+          (button.onclick = () => {
+            buttons.forEach((b) => b.setAttribute('aria-pressed', b === button))
+            document.querySelector('main').classList.toggle('single', !!i)
+            document.querySelectorAll('figure').forEach((el, j) => (el.hidden = !!i && i !== j + 1))
+          }),
+      )
+      window.addEventListener('hashchange', show)
+      show()
+    </script>
+  </body>
+</html>

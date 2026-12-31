@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>创宏 S8 · 平台管理后台接口文档</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --border: #dfe7f2;
+        --blue: #1e5fd4;
+        color: #18304f;
+        font:
+          15px/1.75 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        background: #fff;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 26px;
+        height: 66px;
+        background: #11223b;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      header a {
+        color: white;
+        font-weight: 600;
+      }
+      header a:first-of-type {
+        font-size: 18px;
+        letter-spacing: 0.3px;
+      }
+      header span {
+        font-size: 12px;
+        color: #bed2ef;
+      }
+      header a:last-child {
+        margin-left: auto;
+        padding: 5px 14px;
+        border: 1px solid #59708e;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      nav {
+        width: 324px;
+        background: #f7f9fc;
+        border-right: 1px solid var(--border);
+        position: fixed;
+        top: 66px;
+        bottom: 0;
+        overflow-y: auto;
+        padding: 0 14px 45px;
+      }
+      .search {
+        position: sticky;
+        top: 0;
+        background: #f7f9fc;
+        padding: 20px 0 10px;
+        z-index: 1;
+      }
+      input {
+        font: inherit;
+        font-size: 14px;
+        width: 100%;
+        padding: 7px 12px;
+        background: white;
+        border: 1px solid #cbd7e6;
+        border-radius: 7px;
+      }
+      :focus-visible {
+        outline: 2px solid #3a83eb;
+      }
+      nav a,
+      summary {
+        display: block;
+        padding: 8px 12px;
+        color: #283e5d;
+        font-weight: 550;
+        font-size: 14px;
+        border-radius: 6px;
+      }
+      nav details {
+        margin: 4px 0;
+      }
+      nav summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:before {
+        content: '›';
+        display: inline-block;
+        font: 18px/1 sans-serif;
+        color: #7791b3;
+      }
+      details[open] summary:before {
+        transform: rotate(90deg);
+      }
+      small {
+        margin-left: auto;
+        color: #73859d;
+        font-size: 12px;
+      }
+      nav a:hover,
+      summary:hover,
+      .collection a:hover {
+        background: #eaf0fa;
+        text-decoration: none;
+      }
+      nav a.active {
+        background: #deebff;
+        color: var(--blue);
+      }
+      #count {
+        display: block;
+        color: #627791;
+        font-size: 12px;
+        padding: 7px 4px 0;
+      }
+      .op {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        padding: 8px;
+        line-height: 1.6;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1c3454;
+        overflow-wrap: anywhere;
+      }
+      code {
+        font:
+          13px/1.75 ui-monospace,
+          Menlo,
+          monospace;
+        background: #f1f5fa;
+        padding: 2px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      .op code {
+        display: block;
+        font-size: 11px;
+        background: none;
+        color: #59708c;
+        padding: 0;
+      }
+      .method {
+        display: inline-block;
+        flex: none;
+        min-width: 43px;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font:
+          bold 11px/1.6 ui-monospace,
+          monospace;
+        text-align: center;
+      }
+      .GET {
+        color: #006b5a;
+        background: #d8f5ee;
+      }
+      .POST {
+        color: #1454b4;
+        background: #deebff;
+      }
+      .PUT {
+        color: #975000;
+        background: #ffedcf;
+      }
+      main {
+        margin-left: 324px;
+        padding: 36px 5vw 8vh;
+      }
+      article {
+        margin: auto;
+        max-width: 1030px;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: 0.2px;
+        line-height: 1.45;
+        margin: 8px 0 18px;
+      }
+      h2,
+      h3 {
+        margin: 32px 0 12px;
+        line-height: 1.5;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h3 {
+        font-size: 18px;
+        border-left: 4px solid #2868e9;
+        padding-left: 11px;
+      }
+      li {
+        margin-bottom: 7px;
+      }
+      p {
+        overflow-wrap: anywhere;
+      }
+      .route {
+        background: #f5f8fd;
+        padding: 10px 14px;
+        border: 1px solid #e1eaf7;
+        border-radius: 9px;
+      }
+      .route code {
+        font-size: 14px;
+        background: none;
+      }
+      .crumb {
+        font-size: 14px;
+      }
+      .collection {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 12px;
+      }
+      .collection a {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+      }
+      .collection code {
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+        margin: 12px 0 24px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        width: 100%;
+        min-width: 550px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: #f3f6fa;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: #fafcff;
+      }
+      td {
+        overflow-wrap: anywhere;
+      }
+      td:first-child {
+        min-width: 105px;
+      }
+      td:last-child {
+        min-width: 205px;
+      }
+      td code {
+        font-size: 12.5px;
+      }
+      pre {
+        background: #13233b;
+        color: #e0efff;
+        border-radius: 0 0 10px 10px;
+        margin: 0 0 24px;
+        padding: 15px 19px;
+        overflow: auto;
+        max-height: 480px;
+        tab-size: 2;
+      }
+      pre code {
+        color: inherit;
+        padding: 0;
+        background: none;
+        font-size: 13.5px;
+      }
+      button {
+        cursor: pointer;
+        font: inherit;
+        border: none;
+        background: #35547a;
+        border-radius: 5px;
+        color: white;
+        padding: 4px 12px;
+      }
+      #toggle {
+        display: none;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 10px 10px 0 0;
+        background: #203758;
+        color: #bed5ef;
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+      #common {
+        display: block;
+        scroll-margin-top: 78px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 840px) {
+        header {
+          gap: 9px;
+          padding: 0 14px;
+          height: 58px;
+        }
+        header a:first-of-type {
+          font-size: 14px;
+        }
+        header a:last-child {
+          font-size: 11px;
+          padding: 4px 7px;
+        }
+        header span {
+          display: none;
+        }
+        nav {
+          display: none;
+          top: 58px;
+          z-index: 2;
+          max-width: 100%;
+          box-shadow: 8px 0 32px #0a1f3620;
+        }
+        nav.open {
+          display: block;
+        }
+        #toggle {
+          display: block;
+          padding: 3px 9px;
+          font-size: 13px;
+        }
+        main {
+          margin-left: 0;
+          padding: 20px 16px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+      @media print {
+        header,
+        nav,
+        .bar button {
+          display: none;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+        }
+        .scroll,
+        pre {
+          overflow: visible;
+          max-height: none;
+          white-space: pre-wrap;
+        }
+        table {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="toggle" type="button" aria-label="接口目录">目录</button>
+      <a href="#guide">创宏 S8 · 接口文档</a>
+      <span>平台管理后台　/　拟定契约 v@@VERSION@@</span>
+      <a href="openapi.json" download>下载 OpenAPI</a>
+    </header>
+    <nav aria-label="接口目录">
+      <div class="search">
+        <input
+          type="search"
+          aria-label="搜索接口"
+          placeholder="搜索接口名称、路径或字段"
+          autocomplete="off"
+        />
+        <output id="count" aria-live="polite">共 @@COUNT@@ 个接口</output>
+      </div>
+      <a href="#guide">联调手册</a>
+      <a href="#common">请求约定与错误码</a>
+      <a href="#keys">斯诺克规则键表</a>
+      @@NAV@@
+    </nav>
+    <main>@@PAGES@@</main>
+    <script>
+      const nav = document.querySelector('nav')
+      const toggle = document.querySelector('#toggle')
+      const input = nav.querySelector('input')
+      const chapters = [...nav.querySelectorAll('details')]
+      const pages = new Map([...document.querySelectorAll('article')].map((el) => [el.id.slice(2), el]))
+      const entries = [...nav.querySelectorAll('.op')].map((el) => {
+        const name = el.hash.slice(1)
+        return {
+          el,
+          name,
+          words: (
+            el.closest('details').querySelector('summary').textContent +
+            ' ' +
+            el.textContent +
+            ' ' +
+            pages.get(name).textContent
+          ).toLowerCase(),
+        }
+      })
+      function show() {
+        const key = location.hash.slice(1) || 'guide'
+        const target = pages.get(key) || pages.get('guide')
+        for (const page of pages.values()) page.hidden = page !== target
+        const links = nav.querySelectorAll('a')
+        for (const a of links) {
+          const current = a.hash.slice(1) === key
+          a.classList.toggle('active', current)
+          if (current && a.closest('details')) a.closest('details').open = true
+        }
+        const active = nav.querySelector('.active')
+        if (
+          active &&
+          (active.getBoundingClientRect().top < 180 ||
+            active.getBoundingClientRect().bottom > innerHeight)
+        )
+          active.scrollIntoView({ block: 'center' })
+        if (key.startsWith('chapter')) chapters[Number(key.slice(7))]?.setAttribute('open', '')
+        nav.classList.remove('open')
+        document.title = target.querySelector('h1').textContent + ' · S8 接口文档'
+        window.scrollTo(0, 0)
+        if (key === 'common') document.querySelector('#common').scrollIntoView()
+      }
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase().split(/\s+/)
+        let n = 0
+        for (const e of entries) {
+          e.el.hidden = !q.every((w) => e.words.includes(w))
+          if (!e.el.hidden) n++
+        }
+        for (const section of chapters) {
+          section.hidden = !section.querySelector('a:not([hidden])')
+          section.open = input.value.trim() ? !section.hidden : !!section.querySelector('a.active')
+          section.querySelector('small').textContent = section.querySelectorAll('a:not([hidden])').length
+        }
+        nav.scrollTop = 0
+        document.querySelector('#count').textContent = n
+          ? '共 ' + n + ' 个接口'
+          : '没有匹配项，请换个关键词'
+      })
+      toggle.addEventListener('click', () => nav.classList.toggle('open'))
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') nav.classList.remove('open')
+      })
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a')
+        if (a && a.hash && a.hash === location.hash) show()
+        if (e.target.closest('main')) nav.classList.remove('open')
+      })
+      for (const pre of document.querySelectorAll('pre')) {
+        const bar = document.createElement('div')
+        bar.className = 'bar'
+        bar.textContent = pre.querySelector('code').className.endsWith('http')
+          ? 'HTTP 请求示例'
+          : 'JSON 示例'
+        const btn = document.createElement('button')
+        btn.textContent = '复制示例'
+        btn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(pre.textContent.trim())
+            btn.textContent = '已复制'
+          } catch {
+            const range = document.createRange()
+            range.selectNodeContents(pre)
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(range)
+            btn.textContent = '已选中，请手动复制'
+          }
+          setTimeout(() => (btn.textContent = '复制示例'), 1900)
+        }
+        bar.append(btn)
+        pre.before(bar)
+      }
+      window.addEventListener('hashchange', show)
+      show()
+    </script>
+  </body>
+</html>

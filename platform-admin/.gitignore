@@ -1,0 +1,9 @@
+node_modules
+dist
+.http-preview
+.mock-preview
+.env.local
+.env.*.local
+playwright-report
+test-results
+.DS_Store

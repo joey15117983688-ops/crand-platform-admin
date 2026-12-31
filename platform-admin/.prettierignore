@@ -1,0 +1,7 @@
+src/domain/areas.js
+node_modules/
+dist/
+public/
+.http-preview/
+.mock-preview/
+test-results/
